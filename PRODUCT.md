@@ -4,7 +4,7 @@ One static page at **comraide.org** that explains what Comraide is, why it exist
 
 ## Audience and tone
 
-The audience is non-technical: people who journal or want to track their life, care about privacy, and may never have run a server. Copy must be plain, warm and honest — short sentences, no jargon, no hype, no invented claims. Every capability described must come from the facts below; do not invent features, testimonials, usage numbers or comparisons. English only. The product name is capitalized **Comraide**.
+The audience is non-technical: people who journal or want to track their life, care about privacy, and may never have run a server. Copy must be plain, warm and honest — short sentences, no jargon, no hype, no invented claims. Every capability described must come from the facts below; do not invent features, testimonials, usage numbers or comparisons. English is the default and source locale; Russian and Spanish are required, and translations must preserve the same facts and structure. The product name is capitalized **Comraide**.
 
 ## Facts about the product (the only source of truth for copy)
 
@@ -43,14 +43,14 @@ One page, in this order. Section names are guidance, not required headings.
 
 - Modern, calm and clean; one coherent visual theme. System light/dark preference support is welcome but a single polished theme is acceptable.
 - Responsive mobile-first layout; the page must be fully usable and readable on a phone.
-- The install command must be monospace in a distinct block with a copy-to-clipboard affordance if that can be done without a client-side framework; a tiny inline script is acceptable, otherwise select-on-tap is enough.
+- The install command must be monospace in a distinct block with a copy-to-clipboard affordance implemented without a client-side framework; a tiny inline script is acceptable, with select-on-tap fallback.
 - Subtle illustrative visual interest is welcome (e.g. a stylized mock chat exchange built in pure HTML/CSS). No stock photos, no external image services, no icon CDNs. Inline SVG icons only.
-- The page must feel fast and lightweight because it is: target zero client-side JavaScript besides the optional copy-button snippet.
+- The page must feel fast and lightweight because it is: keep client-side JavaScript tiny and limited to the copy-button and language-dropdown enhancements. The language control should use HTML5 disclosure behavior rather than a select input, so it can still open without JavaScript.
 
 ## Metadata and discoverability
 
-- Meaningful `<title>` and meta description, Open Graph and Twitter card tags using the comraide.org absolute URL, a favicon and a simple SVG-derived social preview image generated at build time or committed as a static asset.
-- `robots.txt` allowing everything and a `sitemap.xml` with the single page.
+- Meaningful localized `<title>` and meta description, Open Graph and Twitter card tags using the comraide.org absolute localized URLs, a favicon and a simple SVG-derived social preview image generated at build time or committed as a static asset.
+- `robots.txt` allowing everything and a `sitemap.xml` listing the localized page URLs and their language alternates.
 
 ## The deploy script at /deploy.sh
 
@@ -58,4 +58,4 @@ The site must serve the installer script as a plain-text static asset at the exa
 
 ## Explicit non-goals
 
-No blog, no documentation pages, no pricing, no accounts, no contact forms, no newsletter, no analytics or tracking of any kind, no cookie banners (there are no cookies), no frameworks beyond the prescribed stack, no additional pages.
+No blog, no documentation pages, no pricing, no accounts, no contact forms, no newsletter, no analytics or tracking of any kind, no cookie banners (there are no cookies), no frameworks beyond the prescribed stack, no additional content pages beyond the localized versions of the single shared page.

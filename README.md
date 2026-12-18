@@ -1,8 +1,8 @@
 # Comraide marketing site
 
-The static one-page marketing site for [Comraide](https://github.com/comraide/comraide), intended to be served at `https://comraide.org/`.
+The static localized marketing site for [Comraide](https://github.com/comraide/comraide), intended to be served at `https://comraide.org/`.
 
-The page is built with Astro, strict TypeScript, and Tailwind CSS. It has no client-side framework components, analytics, cookies, external fonts, external images, or runtime third-party requests. It uses system fonts. The only client-side JavaScript is a small inline copy-to-clipboard enhancement; without JavaScript, the install command remains visible and selectable.
+The page is built with Astro, strict TypeScript, and Tailwind CSS. It has no client-side framework components, analytics, cookies, external fonts, external images, or runtime third-party requests. It uses system fonts. A small inline script enhances the copy-to-clipboard buttons and the HTML `<details>` language dropdown; without JavaScript, the install command remains visible and selectable, and the dropdown still opens natively.
 
 ## Prerequisites
 
@@ -36,6 +36,20 @@ npm run preview
 - `npm run preview` serves the production build locally.
 
 The npm scripts set `ASTRO_TELEMETRY_DISABLED=1` so Astro CLI telemetry is disabled for normal repository operations.
+
+## Internationalization
+
+The site uses Astro's built-in i18n configuration with English as the default locale:
+
+- English: `/`
+- Russian: `/ru/`
+- Spanish: `/es/`
+
+All three routes render the same `src/components/HomePage.astro` structure. Typed translation dictionaries live in `src/i18n/translations.ts`; locale identifiers and display names live in `src/i18n/locales.ts`. Strings are interpolated while Astro prerenders each page, so there is no runtime translation loading, locale-detection request, or client-side localization framework. Update all three dictionaries together whenever page copy changes.
+
+The header language control is a native HTML `<details>` dropdown enhanced by the same small inline script that handles copy feedback. The enhancement closes the dropdown on outside interaction and adds Escape and arrow-key behavior; the disclosure control and links still work without JavaScript.
+
+Localized pages have localized canonical URLs and `hreflang` alternates. They currently share the same committed social-preview bitmap.
 
 ## The installer mirror at `/deploy.sh`
 
@@ -80,7 +94,7 @@ Running that command is an explicit deployment decision. It may create or update
 - `assets/comraide-logo-source.png` is the original 888 px raster logo source. `public/comraide-logo.png` is the optimized 128 px derivative used for the header and favicon; regenerate it whenever the source logo changes so the page stays lightweight.
 - `assets/social-preview.svg` is the editable source for the social preview design.
 - `public/social-preview.png` is the committed 1200×630 image referenced by the Open Graph and Twitter metadata.
-- `public/robots.txt` allows crawling and points to the single-entry `public/sitemap.xml`.
+- `public/robots.txt` allows crawling and points to `public/sitemap.xml`, which lists the localized pages and their `hreflang` alternates.
 
 ## Continuous integration
 

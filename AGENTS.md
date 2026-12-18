@@ -1,15 +1,15 @@
 # Engineering instructions for the Comraide marketing site
 
-Read PRODUCT.md before writing any code. It defines the content, structure and tone of the page and is the binding specification. For conflicts with an explicit new owner decision, follow the decision and update the affected documentation in the same diff. If any part of a request is uncertain, ask before implementing instead of guessing. Always use English in the codebase, including documentation, comments, strings, examples and user-facing copy.
+Read PRODUCT.md before writing any code. It defines the content, structure and tone of the page and is the binding specification. For conflicts with an explicit new owner decision, follow the decision and update the affected documentation in the same diff. If any part of a request is uncertain, ask before implementing instead of guessing. Always use English in code identifiers, documentation, comments, examples and technical strings. User-facing copy follows the approved locales in PRODUCT.md, so translation values may be non-English.
 
 ## Stack and constraints
 
-- **Astro** with **TypeScript** in strict mode and **Tailwind CSS**, using current stable major versions. One static page; no islands, no hydration, no client-side framework components. By explicit owner decision on 2026-12-18, TypeScript remains on the 6.x line because `astro check` does not support TypeScript 7.
+- **Astro** with **TypeScript** in strict mode and **Tailwind CSS**, using current stable major versions. One shared static page structure exposed at localized static routes; no islands, no hydration, no client-side framework components. By explicit owner decision on 2026-12-18, TypeScript remains on the 6.x line because `astro check` does not support TypeScript 7.
 - The site compiles to a fully static `dist/` deployable to **Cloudflare Workers** static assets. Include a minimal `wrangler` configuration for static-assets deployment of the `comraide.org` zone; no Worker server-side logic, no edge functions.
 - Pin every npm dependency exactly. A dependency version must have been published at least 7 days before adoption. Commit the lockfile. Never use floating ranges.
 - Supply-chain restraint: the dependency tree should stay small. Astro, its official Tailwind integration (or the Tailwind Vite plugin), TypeScript tooling and wrangler as a dev dependency are expected; justify anything beyond that.
 - No runtime external requests of any kind: self-host fonts (subset woff2 files committed to the repository or no custom fonts at all), no Google Fonts, no CDNs, no external images, no analytics, no tracking pixels. This is a privacy product — the site must not contradict it.
-- Prefer zero client-side JavaScript. The single permitted exception is one tiny inline script for the copy-to-clipboard button; it must degrade gracefully when JavaScript is disabled.
+- Keep client-side JavaScript small, inline and framework-free. By explicit owner decision, JavaScript is permitted for the copy-to-clipboard enhancement and the language-dropdown enhancement. Both controls must remain understandable without JavaScript: the command stays visible and selectable, and the dropdown is based on HTML `<details>`.
 
 ## Quality requirements
 
@@ -17,7 +17,7 @@ Read PRODUCT.md before writing any code. It defines the content, structure and t
 - Valid HTML5. Astro's built-in type checking (`astro check`) must pass with no errors.
 - Performance: the page should score 95+ on Lighthouse mobile for performance, accessibility, best practices and SEO. Total transferred weight (HTML + CSS + fonts + images) should stay under 300 KB.
 - Responsive: verify layouts at phone, tablet and desktop widths. No horizontal overflow at any width.
-- All copy is proofread, plain English aimed at non-technical readers, and factually confined to PRODUCT.md.
+- All copy is proofread, plain language aimed at non-technical readers in each supported locale, and factually confined to PRODUCT.md.
 
 ## Verification contract
 
@@ -33,7 +33,7 @@ Provide these npm scripts and run them before delivering:
 Additionally verify before delivery:
 
 1. `npm run build` succeeds from a clean checkout with a frozen lockfile install (`npm ci`).
-2. The built `dist/index.html` is truly static: no external URLs are fetched at runtime except links the visitor explicitly clicks. Inspect the output for accidental external references.
+2. The built localized HTML files are truly static: no external URLs are fetched at runtime except links the visitor explicitly clicks. Inspect the output for accidental external references.
 3. `dist/deploy.sh` exists, is byte-identical to the vendored source and is not transformed by the build.
 4. Serve `dist/` locally and inspect the rendered page at mobile and desktop widths, ideally with a screenshot.
 

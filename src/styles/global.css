@@ -47,3 +47,7 @@ body {
 .soft-shadow {
   box-shadow: 0 18px 50px rgba(23, 34, 31, 0.08);
 }
+
+details[open] .language-chevron {
+  transform: rotate(180deg);
+}
