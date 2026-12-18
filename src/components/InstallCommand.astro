@@ -1,0 +1,14 @@
+<div data-command-block class="w-full min-w-0 overflow-hidden rounded-2xl border border-white/15 bg-forest-950 text-cream shadow-2xl">
+  <div class="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3">
+    <span class="text-sm font-medium text-mint">Install command</span>
+    <button
+      type="button"
+      hidden
+      data-copy-command
+      class="rounded-full bg-mint px-3 py-1.5 text-sm font-semibold text-forest-950 transition hover:bg-mint-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950"
+    >Copy command</button>
+  </div>
+  <div class="overflow-x-auto px-4 py-4">
+    <code data-install-command class="break-words font-mono text-sm text-cream sm:text-base">curl -fsSL https://comraide.org/deploy.sh | bash</code>
+  </div>
+</div>

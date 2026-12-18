@@ -1,0 +1,393 @@
+---
+import InstallCommand from '../components/InstallCommand.astro';
+import '../styles/global.css';
+
+const title = 'Comraide — a self-hosted journal in Telegram';
+const description = 'Comraide is a self-hosted personal journal that lives in your Telegram chat. Write freely, keep your data on your own server, and ask for lists and totals later.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://comraide.org/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#09211d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://comraide.org/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://comraide.org/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Comraide, a self-hosted personal journal in Telegram" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://comraide.org/social-preview.png" />
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <a
+      href="#main-content"
+      class="sr-only rounded-full bg-mint px-4 py-2 font-semibold text-forest-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+    >Skip to content</a>
+
+    <header class="bg-forest-950 text-cream">
+      <nav aria-label="Main navigation" class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+        <a href="/" class="flex items-center gap-3 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label="Comraide home">
+          <svg class="size-9" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#bdf2d5" />
+            <path d="M18 20c0-3.3 2.7-6 6-6h16c3.3 0 6 2.7 6 6v15c0 3.3-2.7 6-6 6H31l-8.5 7c-1.7 1.4-4.5.2-4.5-2.1V20Z" fill="#0d2b25" />
+            <path d="M25 25h14M25 31h10" stroke="#bdf2d5" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+          <span class="text-lg font-bold tracking-tight">Comraide</span>
+        </a>
+        <div class="flex items-center gap-5 text-sm font-medium">
+          <div class="hidden items-center gap-5 sm:flex">
+            <a class="rounded-full text-cream/82 transition hover:text-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" href="#privacy">Privacy</a>
+            <a class="rounded-full text-cream/82 transition hover:text-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" href="#install">Install</a>
+            <a class="rounded-full text-cream/82 transition hover:text-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" href="#roadmap">Roadmap</a>
+          </div>
+          <a
+            href="https://github.com/comraide/comraide"
+            class="inline-flex items-center gap-2 rounded-full border border-cream/25 px-4 py-2 transition hover:border-mint hover:text-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            GitHub
+            <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="relative overflow-hidden bg-forest-950 text-cream">
+        <div class="hero-pattern absolute inset-0" aria-hidden="true"></div>
+        <div class="absolute -right-32 top-16 size-96 rounded-full bg-pine/35 blur-3xl" aria-hidden="true"></div>
+        <div class="absolute -bottom-40 left-1/3 size-96 rounded-full bg-gold/15 blur-3xl" aria-hidden="true"></div>
+
+        <div class="relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:pb-24 lg:pt-20">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold uppercase tracking-[0.22em] text-mint">A self-hosted journal in Telegram</p>
+            <h1 class="mt-5 text-6xl font-bold tracking-[-0.055em] text-cream sm:text-7xl lg:text-8xl">Comraide</h1>
+            <p class="mt-6 max-w-2xl text-xl leading-8 text-cream/86 sm:text-2xl sm:leading-9">
+              Write short messages about your life in Telegram, and Comraide understands them, files them away, and helps you look back later.
+            </p>
+            <div class="mt-9 max-w-xl">
+              <InstallCommand />
+            </div>
+            <div class="mt-6">
+              <a
+                href="https://github.com/comraide/comraide"
+                class="inline-flex items-center gap-3 rounded-full bg-cream px-6 py-3 font-semibold text-forest-950 transition hover:bg-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950"
+              >
+                Visit the GitHub repository
+                <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 15 15 5M7 5h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <figure class="mx-auto w-full min-w-0 max-w-lg lg:justify-self-end">
+            <div class="chat-shell overflow-hidden rounded-[2rem] border border-white/12 bg-forest-900/88 backdrop-blur">
+              <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <span class="flex size-10 items-center justify-center rounded-full bg-mint font-bold text-forest-950">C</span>
+                  <div>
+                    <p class="font-semibold">Comraide</p>
+                    <p class="text-xs text-cream/62">journal chat</p>
+                  </div>
+                </div>
+                <span class="rounded-full bg-mint/12 px-3 py-1 text-xs font-medium text-mint">example</span>
+              </div>
+              <div class="space-y-4 px-5 py-6 text-[0.95rem] leading-6">
+                <div class="ml-auto max-w-[82%] rounded-3xl rounded-br-md bg-mint px-4 py-3 text-forest-950">
+                  <p>started a workout</p>
+                </div>
+                <div class="max-w-[86%] rounded-3xl rounded-bl-md bg-cream/10 px-4 py-3 text-cream">
+                  <p>Saved. I will keep new notes with this workout until you finish it.</p>
+                  <span class="mt-3 inline-flex rounded-full border border-mint/35 px-3 py-1 text-xs font-semibold text-mint">Finish workout</span>
+                </div>
+                <div class="ml-auto max-w-[82%] rounded-3xl rounded-br-md bg-mint px-4 py-3 text-forest-950">
+                  <p>20 minutes of rowing</p>
+                </div>
+                <div class="max-w-[86%] rounded-3xl rounded-bl-md bg-cream/10 px-4 py-3 text-cream">
+                  <p>Added to your workout: 20 minutes of rowing.</p>
+                </div>
+                <div class="ml-auto max-w-[40%] rounded-3xl rounded-br-md bg-mint px-4 py-3 font-mono text-sm text-forest-950">
+                  <p>/list</p>
+                </div>
+                <div class="max-w-[86%] rounded-3xl rounded-bl-md bg-cream/10 px-4 py-3 text-cream">
+                  <p>Today: workout · 20 minutes of rowing</p>
+                </div>
+              </div>
+            </div>
+            <figcaption class="mt-4 text-center text-sm text-cream/66">
+              An invented example showing the kind of exchange Comraide supports.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="how-it-works" aria-labelledby="how-it-works-heading" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-pine">How it works</p>
+          <h2 id="how-it-works-heading" class="mt-4 text-4xl font-bold tracking-tight text-forest-950 sm:text-5xl">Write like a message. Remember like a journal.</h2>
+          <p class="mt-5 text-lg leading-8 text-muted">
+            There is nothing to set up before you start. Tell the bot what happened, and it organizes the note for you.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          <article class="soft-shadow rounded-3xl border border-line bg-cream p-7">
+            <div class="flex size-11 items-center justify-center rounded-2xl bg-mint-soft text-pine">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.4 3.6c-.8.7-2.1.1-2.1-1V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M8.5 8.5h7M8.5 11.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-bold text-forest-950">Write freely</h3>
+            <p class="mt-3 leading-7 text-muted">
+              Record a workout, a meal, a trip, or how you feel. Comraide understands the message, files it away, and confirms what it saved.
+            </p>
+          </article>
+
+          <article class="soft-shadow rounded-3xl border border-line bg-cream p-7">
+            <div class="flex size-11 items-center justify-center rounded-2xl bg-mint-soft text-pine">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 4h10M7 20h10M8 4c0 5 8 5 8 10M16 20c0-5-8-5-8-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-bold text-forest-950">No fixed categories</h3>
+            <p class="mt-3 leading-7 text-muted">
+              The bot invents tags as needed and reuses your own. Tracking something new needs no configuration.
+            </p>
+          </article>
+
+          <article class="soft-shadow rounded-3xl border border-line bg-cream p-7">
+            <div class="flex size-11 items-center justify-center rounded-2xl bg-mint-soft text-pine">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="m17 16 2 2 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-bold text-forest-950">Ask later</h3>
+            <p class="mt-3 leading-7 text-muted">
+              Ask for lists and totals with <code class="rounded bg-paper px-1.5 py-0.5 font-mono text-[0.9em] text-forest-900">/list</code> and <code class="rounded bg-paper px-1.5 py-0.5 font-mono text-[0.9em] text-forest-900">/stats</code>.
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-5 grid gap-5 lg:grid-cols-2">
+          <article class="rounded-3xl border border-line bg-cream p-7">
+            <h3 class="text-xl font-bold text-forest-950">Context that stays useful</h3>
+            <div class="mt-4 space-y-4 leading-7 text-muted">
+              <p>
+                Comraide understands dates relative to when you write, in your timezone. Measurements stay in their original units; they are never converted.
+              </p>
+              <p>
+                Write <span class="rounded-lg bg-mint-soft px-2 py-1 font-mono text-sm text-forest-900">started a workout</span> and follow-up messages attach to that activity until you tap the finish button, write that it ended, or 8 hours pass.
+              </p>
+              <p>
+                Stable facts such as your location, age, weight, occupation, or anything else are remembered with their last-updated time and given back to the model as context.
+              </p>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-line bg-cream p-7">
+            <h3 class="text-xl font-bold text-forest-950">Made for shared operation</h3>
+            <div class="mt-4 space-y-4 leading-7 text-muted">
+              <p>
+                Several people can share one installation, and each person sees only their own data. Access can be restricted to chosen Telegram user IDs.
+              </p>
+              <p>
+                A web admin interface lets the person running the server browse users and transcripts and manage admin accounts.
+              </p>
+              <p>
+                The interface is available in English, Russian, and Spanish, and the bot answers in the language of the message. Commands include <code class="rounded bg-paper px-1.5 py-0.5 font-mono text-[0.9em] text-forest-900">/retry</code>, <code class="rounded bg-paper px-1.5 py-0.5 font-mono text-[0.9em] text-forest-900">/language</code>, and <code class="rounded bg-paper px-1.5 py-0.5 font-mono text-[0.9em] text-forest-900">/help</code>.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="mt-5 rounded-3xl border border-clay/35 bg-cream p-7" aria-labelledby="limits-heading">
+          <h3 id="limits-heading" class="text-xl font-bold text-forest-950">Honest limits</h3>
+          <p class="mt-3 leading-7 text-muted">
+            Comraide is text only: photos, voice messages, and files are ignored. It does not draw charts, give advice, or convert units. Deleting a message in Telegram does not delete the local copy. It works in private chats only.
+          </p>
+        </aside>
+      </section>
+
+      <section id="privacy" aria-labelledby="privacy-heading" class="bg-forest-950 py-20 text-cream lg:py-24">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+          <div class="max-w-3xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-mint">Privacy</p>
+            <h2 id="privacy-heading" class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Your journal stays on your server.</h2>
+            <p class="mt-5 text-lg leading-8 text-cream/78">
+              Comraide is self-hosted. Its privacy shape is simple enough to explain without small print.
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-5 lg:grid-cols-3">
+            <article class="rounded-3xl border border-white/12 bg-white/[0.055] p-7">
+              <h3 class="text-xl font-bold text-mint">Your database</h3>
+              <p class="mt-3 leading-7 text-cream/76">
+                The journal lives only in the database on the server run by you or the person who installed it for you. Telegram transports the messages.
+              </p>
+            </article>
+            <article class="rounded-3xl border border-white/12 bg-white/[0.055] p-7">
+              <h3 class="text-xl font-bold text-mint">Your AI choice</h3>
+              <p class="mt-3 leading-7 text-cream/76">
+                The person running the server chooses the OpenAI-compatible endpoint. It receives the current message text, the user's timezone, recent tag names, and stored memory facts.
+              </p>
+            </article>
+            <article class="rounded-3xl border border-white/12 bg-white/[0.055] p-7">
+              <h3 class="text-xl font-bold text-mint">No telemetry</h3>
+              <p class="mt-3 leading-7 text-cream/76">
+                There is no telemetry and no other outbound integration. The site itself has no analytics, tracking, or cookies.
+              </p>
+            </article>
+          </div>
+
+          <div class="mt-5 rounded-3xl border border-gold/35 bg-gold/10 p-7">
+            <h3 class="text-xl font-bold text-gold">What the AI endpoint does not receive</h3>
+            <p class="mt-3 leading-7 text-cream/78">
+              It never receives other messages, Telegram identifiers, or database credentials. Let&apos;s Encrypt sees only the admin domain name and contact email needed for automatic HTTPS.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" aria-labelledby="install-heading" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+        <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-pine">Installation</p>
+            <h2 id="install-heading" class="mt-4 text-4xl font-bold tracking-tight text-forest-950 sm:text-5xl">One command on a small server.</h2>
+            <p class="mt-5 text-lg leading-8 text-muted">
+              The installer sets up Comraide with automatic HTTPS. You need four things before you begin.
+            </p>
+            <div class="mt-8">
+              <InstallCommand />
+            </div>
+            <p class="mt-6 leading-7 text-muted">
+              Read the full documentation in the <a class="font-semibold text-pine underline decoration-mint decoration-2 underline-offset-4 transition hover:text-forest-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-pine" href="https://github.com/comraide/comraide">Comraide GitHub repository</a>.
+            </p>
+          </div>
+
+          <ol class="grid min-w-0 gap-4 sm:grid-cols-2">
+            <li class="soft-shadow rounded-3xl border border-line bg-cream p-6">
+              <span class="flex size-9 items-center justify-center rounded-full bg-forest-950 font-bold text-mint">1</span>
+              <h3 class="mt-4 text-lg font-bold text-forest-950">A small Linux VPS</h3>
+              <p class="mt-2 leading-7 text-muted">It should have Docker installed.</p>
+            </li>
+            <li class="soft-shadow rounded-3xl border border-line bg-cream p-6">
+              <span class="flex size-9 items-center justify-center rounded-full bg-forest-950 font-bold text-mint">2</span>
+              <h3 class="mt-4 text-lg font-bold text-forest-950">A domain name</h3>
+              <p class="mt-2 leading-7 text-muted">This is used for the web admin interface and automatic HTTPS.</p>
+            </li>
+            <li class="soft-shadow rounded-3xl border border-line bg-cream p-6">
+              <span class="flex size-9 items-center justify-center rounded-full bg-forest-950 font-bold text-mint">3</span>
+              <h3 class="mt-4 text-lg font-bold text-forest-950">A Telegram bot token</h3>
+              <p class="mt-2 leading-7 text-muted">Create a bot with @BotFather in Telegram.</p>
+            </li>
+            <li class="soft-shadow rounded-3xl border border-line bg-cream p-6">
+              <span class="flex size-9 items-center justify-center rounded-full bg-forest-950 font-bold text-mint">4</span>
+              <h3 class="mt-4 text-lg font-bold text-forest-950">An AI endpoint</h3>
+              <p class="mt-2 leading-7 text-muted">Choose an OpenAI-compatible endpoint and model.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="roadmap" aria-labelledby="roadmap-heading" class="border-t border-line bg-cream/55 py-20 lg:py-24">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+          <div class="max-w-3xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-pine">Roadmap</p>
+            <h2 id="roadmap-heading" class="mt-4 text-4xl font-bold tracking-tight text-forest-950 sm:text-5xl">Where Comraide is heading</h2>
+            <p class="mt-5 text-lg leading-8 text-muted">
+              These are directions for the project, not promises.
+            </p>
+          </div>
+
+          <ul class="mt-10 grid gap-4 md:grid-cols-2">
+            <li class="flex gap-4 rounded-3xl border border-line bg-paper p-6">
+              <svg class="mt-1 size-6 shrink-0 text-pine" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <h3 class="font-bold text-forest-950">Platform-agnostic</h3>
+                <p class="mt-2 leading-7 text-muted">Run anywhere, eventually even locally on a phone.</p>
+              </div>
+            </li>
+            <li class="flex gap-4 rounded-3xl border border-line bg-paper p-6">
+              <svg class="mt-1 size-6 shrink-0 text-pine" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <h3 class="font-bold text-forest-950">End-to-end encryption</h3>
+                <p class="mt-2 leading-7 text-muted">A journal no one but the user can read.</p>
+              </div>
+            </li>
+            <li class="flex gap-4 rounded-3xl border border-line bg-paper p-6">
+              <svg class="mt-1 size-6 shrink-0 text-pine" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <h3 class="font-bold text-forest-950">Privacy-respecting AI</h3>
+                <p class="mt-2 leading-7 text-muted">Providers that do not track data, and local models.</p>
+              </div>
+            </li>
+            <li class="flex gap-4 rounded-3xl border border-line bg-paper p-6">
+              <svg class="mt-1 size-6 shrink-0 text-pine" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <h3 class="font-bold text-forest-950">User-facing analytics</h3>
+                <p class="mt-2 leading-7 text-muted">A Telegram mini-app for exploring your journal.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-forest-950 py-8 text-cream">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 text-sm sm:px-8">
+        <a class="rounded-full font-semibold text-mint underline decoration-mint/40 underline-offset-4 transition hover:text-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" href="https://github.com/comraide/comraide">GitHub</a>
+        <span aria-hidden="true" class="text-cream/45">·</span>
+        <span>comraide.org</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      for (const button of document.querySelectorAll('[data-copy-command]')) {
+        const block = button.closest('[data-command-block]');
+        const command = block?.querySelector('[data-install-command]');
+        if (!(button instanceof HTMLButtonElement) || !command) continue;
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+          const text = command.textContent || '';
+          const reset = () => window.setTimeout(() => { button.textContent = 'Copy command'; }, 1600);
+          try {
+            if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+            await navigator.clipboard.writeText(text);
+            button.textContent = 'Copied';
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(command);
+            const selection = window.getSelection();
+            selection?.removeAllRanges();
+            selection?.addRange(range);
+            button.textContent = 'Command selected';
+          }
+          reset();
+        });
+      }
+    </script>
+  </body>
+</html>

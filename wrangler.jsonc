@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "comraide-site",
+  "compatibility_date": "2026-12-10",
+  "send_metrics": false,
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "comraide.org",
+      "custom_domain": true,
+    },
+  ],
+  "assets": {
+    "directory": "./dist",
+  },
+}
