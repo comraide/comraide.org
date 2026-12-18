@@ -1,5 +1,6 @@
 ---
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import GitHubIcon from './GitHubIcon.astro';
 import InstallCommand from './InstallCommand.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { defaultLocale, locales, type Locale } from '../i18n/locales';
@@ -68,9 +69,11 @@ const alternateLinks = locales.map((code) => ({
           <LanguageSwitcher locale={locale} label={copy.nav.language} />
           <a
             href="https://github.com/comraide/comraide"
+            aria-label={copy.nav.github}
             class="inline-flex items-center gap-2 rounded-full border border-cream/25 px-3 py-2 transition hover:border-mint hover:text-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-4"
           >
-            {copy.nav.github}
+            <GitHubIcon />
+            <span class="hidden min-[420px]:inline">{copy.nav.github}</span>
             <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -95,11 +98,22 @@ const alternateLinks = locales.map((code) => ({
             <div class="mt-9 max-w-xl">
               <InstallCommand labels={copy.installCommand} />
             </div>
-            <div class="mt-6">
+            <div class="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="https://github.com/comraide/comraide"
+                href="https://t.me/comraidebot"
                 class="inline-flex items-center gap-3 rounded-full bg-cream px-6 py-3 font-semibold text-forest-950 transition hover:bg-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950"
               >
+                <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M17.8 3.2 2.7 9.1c-.8.3-.8 1.5.1 1.8l3.7 1.2 1.4 4.2c.3.8 1.4 1 1.9.3l2-2.5 3.6 2.7c.7.5 1.7.1 1.9-.7l2.1-12c.2-.9-.7-1.6-1.6-1.3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                  <path d="m6.4 12.1 10.4-8.2-7 8.2-.2 3.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                {copy.hero.demoCta}
+              </a>
+              <a
+                href="https://github.com/comraide/comraide"
+                class="inline-flex items-center gap-3 rounded-full border border-cream/30 px-6 py-3 font-semibold text-cream transition hover:border-mint hover:text-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950"
+              >
+                <GitHubIcon />
                 {copy.hero.githubCta}
                 <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 15 15 5M7 5h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -290,7 +304,7 @@ const alternateLinks = locales.map((code) => ({
               <InstallCommand labels={copy.installCommand} />
             </div>
             <p class="mt-6 leading-7 text-muted">
-              {copy.install.documentationBeforeLink}<a class="font-semibold text-pine underline decoration-mint decoration-2 underline-offset-4 transition hover:text-forest-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-pine" href="https://github.com/comraide/comraide">{copy.install.documentationLink}</a>{copy.install.documentationAfterLink}
+              {copy.install.documentationBeforeLink}<a class="font-semibold text-pine underline decoration-mint decoration-2 underline-offset-4 transition hover:text-forest-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-pine" href="https://github.com/comraide/comraide"><GitHubIcon class="mr-1 inline-block size-4 align-[-0.15em]" />{copy.install.documentationLink}</a>{copy.install.documentationAfterLink}
             </p>
           </div>
 
@@ -335,7 +349,7 @@ const alternateLinks = locales.map((code) => ({
 
     <footer class="bg-forest-950 py-8 text-cream">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 text-sm sm:px-8">
-        <a class="rounded-full font-semibold text-mint underline decoration-mint/40 underline-offset-4 transition hover:text-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" href="https://github.com/comraide/comraide">GitHub</a>
+        <a class="inline-flex items-center gap-1.5 rounded-full font-semibold text-mint underline decoration-mint/40 underline-offset-4 transition hover:text-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" href="https://github.com/comraide/comraide"><GitHubIcon />GitHub</a>
         <span aria-hidden="true" class="text-cream/45">·</span>
         <span>comraide.org</span>
       </div>

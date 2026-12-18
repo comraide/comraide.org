@@ -26,6 +26,7 @@ const en = {
     eyebrow: 'A self-hosted journal in Telegram',
     lead: 'Write short messages about your life in Telegram, and Comraide understands them, files them away, and helps you look back later.',
     githubCta: 'Visit the GitHub repository',
+    demoCta: 'Try the demo bot',
     chat: {
       subtitle: 'journal chat',
       badge: 'example',
@@ -178,6 +179,7 @@ const ru: Translation = {
     eyebrow: 'Дневник на собственном сервере в Telegram',
     lead: 'Пишите короткие сообщения о своей жизни в Telegram, а Comraide разберёт их, сохранит и поможет позже вспомнить записанное.',
     githubCta: 'Открыть репозиторий на GitHub',
+    demoCta: 'Открыть демо-бота',
     chat: {
       subtitle: 'чат дневника',
       badge: 'пример',
@@ -328,6 +330,7 @@ const es: Translation = {
     eyebrow: 'Un diario autoalojado en Telegram',
     lead: 'Escribe mensajes cortos sobre tu vida en Telegram, y Comraide los entiende, los archiva y te ayuda a repasar tu diario más tarde.',
     githubCta: 'Visitar el repositorio de GitHub',
+    demoCta: 'Probar la demo del bot',
     chat: {
       subtitle: 'chat del diario',
       badge: 'ejemplo',

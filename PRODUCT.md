@@ -26,13 +26,14 @@ The audience is non-technical: people who journal or want to track their life, c
   ```
 
 - The project is open source at **https://github.com/comraide/comraide**.
+- The bot demo is available at **https://t.me/comraidebot**.
 - Roadmap direction: platform-agnostic — run anywhere, eventually even locally on a phone; end-to-end encryption so no one but the user can read the journal; privacy-respecting AI — providers that do not track data and local models; a user-facing analytics interface (Telegram mini-app).
 
 ## Page structure
 
 One page, in this order. Section names are guidance, not required headings.
 
-1. **Hero** — the name Comraide, one-sentence explanation of the idea, and two clear actions: the install command (copyable) and the GitHub repository link.
+1. **Hero** — the name Comraide, one-sentence explanation of the idea, and three clear actions: the install command (copyable), the bot demo link and the GitHub repository link.
 2. **How it works** — the journal-in-Telegram idea told simply: write freely, the bot understands and organizes, ask for lists and totals. Include the no-fixed-categories idea, ongoing activities and long-term memory in plain words. A small invented example conversation (clearly illustrative) is welcome.
 3. **Privacy** — the self-hosted story: your server, your database, no telemetry, you choose the AI provider. State plainly what the AI endpoint does receive.
 4. **Installation** — the four prerequisites in plain language and the install command. Link to the GitHub repository for full documentation.
