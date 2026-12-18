@@ -77,7 +77,7 @@ Running that command is an explicit deployment decision. It may create or update
 
 ## Production metadata and assets
 
-- `public/favicon.svg` is the site icon.
+- `assets/comraide-logo-source.png` is the original 888 px raster logo source. `public/comraide-logo.png` is the optimized 128 px derivative used for the header and favicon; regenerate it whenever the source logo changes so the page stays lightweight.
 - `assets/social-preview.svg` is the editable source for the social preview design.
 - `public/social-preview.png` is the committed 1200×630 image referenced by the Open Graph and Twitter metadata.
 - `public/robots.txt` allows crawling and points to the single-entry `public/sitemap.xml`.

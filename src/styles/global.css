@@ -3,20 +3,20 @@
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  --color-paper: #f5f1e8;
-  --color-cream: #fffaf0;
-  --color-ink: #17221f;
-  --color-muted: #52635d;
-  --color-line: #ddd5c6;
-  --color-forest-950: #09211d;
-  --color-forest-900: #0d2b25;
-  --color-forest-800: #153d35;
-  --color-forest-700: #1c5347;
-  --color-pine: #0f5a4c;
-  --color-mint: #bdf2d5;
-  --color-mint-soft: #ddf8e9;
-  --color-gold: #eac27d;
-  --color-clay: #b85d43;
+  --color-paper: #f7e4d4;
+  --color-cream: #fff3e8;
+  --color-ink: #071316;
+  --color-muted: #4f6563;
+  --color-line: #e3cbbb;
+  --color-forest-950: #071316;
+  --color-forest-900: #0e2227;
+  --color-forest-800: #173a40;
+  --color-forest-700: #1f4c53;
+  --color-pine: #28646b;
+  --color-mint: #82b3b5;
+  --color-mint-soft: #d6edea;
+  --color-gold: #f53636;
+  --color-clay: #9c0d17;
 }
 
 html {
@@ -28,14 +28,14 @@ body {
 }
 
 ::selection {
-  background: #bdf2d5;
-  color: #09211d;
+  background: #82b3b5;
+  color: #071316;
 }
 
 .hero-pattern {
   background-image:
-    linear-gradient(rgba(189, 242, 213, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(189, 242, 213, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(130, 179, 181, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 179, 181, 0.08) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(circle at 25% 15%, black, transparent 68%);
 }
