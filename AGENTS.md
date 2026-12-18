@@ -43,5 +43,6 @@ A simple GitHub Actions workflow that runs `npm ci`, `npm run check` and `npm ru
 
 - Keep the README of the site repository reproducible from a clean checkout: prerequisites, install, develop, check, build and deploy commands.
 - Never deploy to Cloudflare, never push to shared remotes and never register or configure DNS for comraide.org on the owner's behalf without explicit authorization. Deployment configuration may be prepared but executing it is the owner's decision.
+- Never create git commits, even locally. Leave all changes uncommitted for the owner to review and commit themselves unless the owner explicitly instructs otherwise for a specific change.
 - Do not choose a license for the site.
 - Report at the end: files created, commands actually run with results, and limitations. Never claim unexecuted checks passed.
